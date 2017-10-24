@@ -9,7 +9,8 @@ When every unicorn server starts and finishes its bootstrap, it will send a regi
 ### Request Example
 
 ``` http
-HTTP/1.1 200 OK
+GET /updates/ HTTP/1.1
+Host: alto.example.com
 Connection: keep-alive
 Accept: text/event-stream
 ```
@@ -19,8 +20,7 @@ After sending the request, the orchestrator will return a URI for the related co
 ### Response Example
 
 ``` http
-GET /updates/ HTTP/1.1
-Host: alto.example.com
+HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: text/event-stream
 
