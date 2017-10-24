@@ -76,11 +76,14 @@ Content-Type: application/json
 
 The unicorn server will return whether the control operation is successful.
 
+Besides the unicorn server will return the query_id if the request ask for adding a query.
+
 ``` http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
+    "query-id": "123456789",
     "meta": {
         "code": "success"
     }
