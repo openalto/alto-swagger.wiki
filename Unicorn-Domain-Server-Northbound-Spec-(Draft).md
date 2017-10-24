@@ -72,6 +72,89 @@ Content-Type: application/json
 }
 ```
 
+### Request Schema
+```yaml
+---
+"$schema": http://json-schema.org/draft-06/schema#
+properties:
+  action:
+    description: Action to manipulate queries
+    examples:
+    - add
+    id: "/properties/action"
+    title: The Action Schema.
+    type: string
+    enum
+    - add
+    - delete
+    - merge
+    - erase
+    - new
+  query-id:
+    type: integer
+    minimum: 0
+    example: 1
+  query-desc:
+    items:
+      properties:
+        flow:
+          properties:
+            flow-id:
+              description: The id of the flow
+              examples:
+              - 10
+              type: integer
+              minimum: 0
+            src-ip:
+              examples:
+              - 192.168.2.100
+              type: string
+              pattern: ^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))|$
+            dst-ip:
+              examples:
+              - 192.168.1.100
+              type: string
+              pattern: ^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))|$
+            dst-port:
+              examples:
+              - '54321'
+              type: integer
+              minimum: 0
+            protocol:
+              default: tcp
+              examples:
+              - tcp
+              type: string
+              enum:
+              - tcp
+              - udp
+              - sctp
+          type: object
+          required:
+          - flow-id
+        ingress-point:
+          default: ''
+          examples:
+          - "10.0.1.1"
+          type: string
+          pattern: ^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))|$
+      type: object
+      required:
+      - flow
+      - ingress-point
+    type: array
+  query-type:
+    default: path-query
+    type: string
+    enum:
+    - path-query
+    - resource-query
+type: object
+required:
+- action
+- query-type
+```
+
 ### Response Example
 
 The unicorn server will return whether the control operation is successful.
