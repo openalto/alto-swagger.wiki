@@ -30,7 +30,7 @@ data: {"control-uri": "http://alto.example.com/updates/streams/2718281828459"}
 ... Waiting for the control operation from the control stream ...
 
 event: application/json
-data: {“query-id”: “123456789”, “response”: [ "172.18.0.3", "172.18.0.4" ]}
+data: {“response”: [ "172.18.0.3", "172.18.0.4" ]}
 ```
 
 ## Control Stream API
@@ -47,10 +47,12 @@ Content-Type: application/json
 
 {
   "action": "add",
+  "query-id": 123,
   "query-type": "path-query",
   "query-desc": [
         {
           "flow": {
+            "flow-id": 20,
             "dstIP": "192.168.1.100",
             "srcIP": "192.168.2.100",
             "dstPort": 54321,
@@ -60,6 +62,7 @@ Content-Type: application/json
         },
         {
           "flow": {
+           "flow-id": 10,
             "dstIP": "192.168.2.101",
             "srcIP": "192.168.3.101",
             "srcPort": 1234,
