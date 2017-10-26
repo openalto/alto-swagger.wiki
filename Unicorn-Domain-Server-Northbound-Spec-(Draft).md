@@ -30,7 +30,7 @@ data: {"control-uri": "http://alto.example.com/updates/streams/2718281828459"}
 ... Waiting for the control operation from the control stream ...
 
 event: application/json
-data: {“response”: [ "172.18.0.3", "172.18.0.4" ]}
+data: {"query-id": 123, “response”: [ "172.18.0.3", "172.18.0.4" ]}
 ```
 
 ## Control Stream API
